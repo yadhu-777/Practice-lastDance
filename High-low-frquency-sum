@@ -1,0 +1,24 @@
+class Solution {
+    public int sumHighestAndLowestFrequency(int[] nums) {
+        
+         Map<Integer,Integer> mpp = new HashMap<>();
+         for(int i = 0;i<nums.length;i++){
+            mpp.put(nums[i],mpp.getOrDefault(nums[i],0)+1);
+         }
+
+         int maxFreq = 0;
+         
+
+         int minFreq = nums.length;
+      
+ for (int freq : mpp.values()) {
+            
+                   minFreq = Math.min(freq,minFreq);
+                   maxFreq = Math.max(freq,maxFreq);
+    
+
+         }
+           
+         return  minFreq + maxFreq;
+    }
+}
