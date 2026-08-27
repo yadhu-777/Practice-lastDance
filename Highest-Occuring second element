@@ -1,0 +1,36 @@
+class Solution {
+    public int secondMostFrequentElement(int[] nums) {
+     int n = nums.length;
+     int maxFreq = 0;
+     int MaxFreq2 = 0;
+     int maxElem = -1;
+     int maxelem2 = -1;
+Map<Integer,Integer> mpp = new HashMap<>();
+     for(int i = 0;i<n;i++){
+        mpp.put(nums[i],mpp.getOrDefault(nums[i],0)+1);
+
+     }
+     for(Map.Entry<Integer,Integer> val : mpp.entrySet()){
+        int key = val.getKey();
+        int value = val.getValue();
+
+        if(value>maxFreq){
+            MaxFreq2 = maxFreq;
+            maxelem2 = maxElem;
+            maxFreq = value;
+            maxElem =key;
+        }else if(value  == maxFreq){
+            maxElem = Math.min(maxElem,key);
+        }else if(value > MaxFreq2){
+            maxelem2  = key;
+            MaxFreq2 = value;
+        }else if(value == MaxFreq2){
+            maxelem2 = Math.min(maxelem2,key);
+        }
+
+     }
+     return maxelem2;
+
+    }
+}
+
