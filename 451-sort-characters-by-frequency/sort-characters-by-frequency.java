@@ -12,13 +12,15 @@ class Solution {
             }
             return a.getValue() - b.getValue();
         });
-        String str = "";
-        for (Map.Entry<Character, Integer> l : mpp2) {
-           for(int i = 0;i<l.getValue();i++){
-             str += String.valueOf(l.getKey());
-           }
+            StringBuilder str = new StringBuilder();
+
+        for (Map.Entry<Character, Integer> entry : mpp2) {
+            for (int i = 0; i < entry.getValue(); i++) {
+                str.append(entry.getKey());
+            }
         }
-        return str;
+
+        return str.toString();
 
     }
 }
