@@ -1,29 +1,22 @@
 class Solution {
     public String frequencySort(String s) {
-        int arr[] = new int[256];
-        for(int i = 0;i<s.length();i++){
-            arr[s.charAt(i)]++;
+        Map<Character, Integer> mpp = new HashMap<>();
+        for (char ch : s.toCharArray()) {
+            mpp.put(ch, mpp.getOrDefault(ch, 0) + 1);
+
         }
-
-        Integer[] n = new Integer[256];
-        for(int i =0;i<256;i++){
-            n[i] = i;
-        }
-        Arrays.sort(n,(a,b)->arr[b]-arr[a]);
-
-        String str ="";
-        char ch  = ' ';
-        for(int i : n){
-            if(arr[i]>0){
-          ch= (char)i;
-
-                for (int j = 0; j < arr[i]; j++) {
-                    str += ch;
-                }
-          
+        List<Map.Entry<Character, Integer>> mpp2 = new ArrayList<>(mpp.entrySet());
+        mpp2.sort((a, b) -> {
+            if (!a.getValue().equals(b.getValue())) {
+                return b.getValue() - a.getValue();
             }
-              
-          
+            return a.getValue() - b.getValue();
+        });
+        String str = "";
+        for (Map.Entry<Character, Integer> l : mpp2) {
+           for(int i = 0;i<l.getValue();i++){
+             str += String.valueOf(l.getKey());
+           }
         }
         return str;
 
