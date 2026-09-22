@@ -1,0 +1,56 @@
+
+
+// hash array 
+
+   //  Function to find the missing number
+    public int missingNumber(int[] nums) {
+        int N = nums.length; 
+        
+        // Array to store frequencies, initialized to 0
+        int[] freq = new int[N+1];
+        
+        // Storing the frequencies in the array
+        for (int num : nums) {
+            freq[num]++;
+        }
+        
+        // Checking the frequencies for numbers 0 to N
+        for (int i = 0; i <= N; i++) {
+            if (freq[i] == 0) {
+                return i;
+            }
+        }
+        
+        /* This line will never execute, 
+        it is just to avoid warnings */
+        return -1;
+    }   
+
+
+-------------------------------------------------------------------------------------------
+//optimal 
+
+
+sum method where we sum the total and check total - result total 
+
+
+   public int missingNumber(int[] nums) {
+        // Calculate N from the length of nums
+        int N = nums.length;
+        
+        // Summation of first N natural numbers
+        int sum1 = (N * (N + 1)) / 2;
+        
+        // Summation of all elements in nums
+        int sum2 = 0;
+        for (int num : nums) {
+            sum2 += num;
+        }
+        
+        // Calculate the missing number
+        int missingNum = sum1 - sum2;
+        
+        // Return the missing number
+        return missingNum;
+    }
+
