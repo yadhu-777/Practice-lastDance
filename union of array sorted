@@ -1,0 +1,85 @@
+// using treeset 
+
+    public int[] unionArray(int[] nums1, int[] nums2) {
+        Set<Integer> set = new TreeSet<>();
+
+        // Insert all elements of nums1 into the set
+        for (int num : nums1) {
+            set.add(num);
+        }
+
+        // Insert all elements of nums2 into the set
+        for (int num : nums2) {
+            set.add(num);
+        }
+
+        // Convert the set to an integer array to get the union
+        int[] union = new int[set.size()];
+        int index = 0;
+        for (int num : set) {
+            union[index++] = num;
+        }
+
+        return union;
+    }
+
+-----------------------------------------------------------------
+
+
+// optimal
+
+
+
+in this we ckeck bth array elemtn and which is small we insert before we check if it still exist in sorted array and last we use 2 while for onsertinf lea=ft over element 
+
+
+
+class Solution {
+    public int[] unionArray(int[] nums1, int[] nums2) {
+        List<Integer> lst =  new ArrayList<>();
+
+
+        int l1 = 0;
+        int l2 = 0;
+        while(l1<nums1.length && l2 < nums2.length){
+            if( nums1[l1]<= nums2[l2]){
+              if(lst.isEmpty() || lst.get(lst.size()-1) !=nums1[l1]){
+                lst.add(nums1[l1]);
+              
+              }
+                l1++;
+            }else{
+               if(lst.isEmpty() ||lst.get(lst.size()-1) !=nums2[l2] ){
+                 lst.add(nums2[l2]);
+              
+               }
+                 l2++;
+            }
+        }
+
+
+        while(l1<nums1.length){
+            if(lst.isEmpty() || lst.get(lst.size()-1) !=nums1[l1]){
+                lst.add(nums1[l1]);
+             
+              }
+                 l1++;
+        }
+         while(l2<nums2.length){
+             if(lst.isEmpty() ||lst.get(lst.size()-1) !=nums2[l2] ){
+                 lst.add(nums2[l2]);
+             
+               }   l2++;
+        }
+        int[] temp = new int[lst.size()];
+
+       for(int i = 0;i<lst.size();i++){
+        temp[i] = lst.get(i);
+       }
+       return temp;
+    }
+}
+
+
+
+
