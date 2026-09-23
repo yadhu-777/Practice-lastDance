@@ -1,0 +1,28 @@
+class Solution {
+    public List<Integer> leaders(int[] nums) {
+        List<Integer> lst = new ArrayList<>();
+        int minVal = Integer.MIN_VALUE;
+        for(int i = nums.length-1;i>=0;i--){
+            if(nums[i]>minVal){
+                lst.add(nums[i]);
+                minVal = nums[i];
+            }
+
+
+        }
+           Collections.reverse(lst);
+        return lst;
+    }
+}
+
+
+Q)Given an integer array nums, return a list of all the leaders in the array.
+
+A leader in an array is an element whose value is strictly greater than all elements to its right in the given array. The rightmost element is always a leader. The elements in the leader array must appear in the order they appear in the nums array.
+
+Example 1:
+Input: nums = [1, 2, 5, 3, 1, 2]
+
+Output: [5, 3, 2]   
+
+so wei iterate from left to find rightmost biggest elemt and add in arraylist and compare in bminval variable 
