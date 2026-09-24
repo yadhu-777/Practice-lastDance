@@ -1,0 +1,22 @@
+class Solution {
+    public int[] rearrangeArray(int[] nums) {
+        
+        int negIndx = 1;
+        int posIndx = 0;
+        int arr[] = new int[nums.length];
+
+        for(int i = 0;i<nums.length;i++){
+            if(nums[i]>0){
+                arr[posIndx]= nums[i];
+                posIndx+=2;
+            }else{
+                arr[negIndx] = nums[i];
+                negIndx+=2;
+            }
+        }
+        return arr;
+
+    }
+}   
+
+In this we check negative and positive value and we assign value in negative and positive value index 
