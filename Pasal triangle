@@ -1,0 +1,88 @@
+1) Given row and col tell me elemnt at the place 
+A) Code
+
+class Solution {
+    public int pascalTriangleI(int r, int c) {
+        int res = 1;
+r = r-1; // 1 indexed based 
+c = c-1;
+        for(int i = 0;i<c;i++){
+            res = res * (r-i);
+            res = res/(i+1);
+
+        }
+
+        return res;
+
+    }
+}
+-------------------------------------------------------------------------
+
+2)Given an integer r, return all the values in the rth row (1-indexed) in Pascal's Triangle in correct order.
+
+
+
+
+class Solution {
+    public List<Integer> getRow(int rowIndex) {
+    
+        List<Integer> lst = new ArrayList<>();
+             lst.add(1);
+            if(rowIndex == 0) return lst;
+   
+        int res = 1;
+
+        for(int i=0;i<rowIndex-1;i++){
+            res = res* (rowIndex-i);
+            res  = res / (i+1);
+            lst.add(res);
+
+        }
+        lst.add(1);
+        return lst;
+
+
+
+        
+    }
+}
+
+
+
+--------------------------------------------
+3)given r znd print pascal tianle 
+class Solution {
+    public List<List<Integer>> pascalTriangleIII(int n) {
+        List<List<Integer>> lst = new ArrayList<>();
+        
+
+        for(int i = 1;i<=n;i++){
+            pascalHelper(lst,i);
+
+
+        }
+        return lst;
+
+
+
+
+    }
+
+    public void pascalHelper( List<List<Integer>> lst , int r){
+        List<Integer> lst2 = new ArrayList<>();
+
+        lst2.add(1);
+
+       
+        int res = 1;
+
+        for(int i = 1;i<r;i++){
+            res = res *(r-i);
+            res = res / i;
+            lst2.add(res);
+
+        }
+        lst.add(lst2);
+      
+    }
+}
