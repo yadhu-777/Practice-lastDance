@@ -1,0 +1,44 @@
+class Solution {
+    public void rotateMatrix(int[][] matrix) {
+        int temp[][] = new int[matrix.length][matrix.length];
+
+        for(int i =0;i<matrix.length;i++ ){
+            for(int j = 0;j<matrix.length;j++){
+                temp[j][(matrix.length-1)-i] = matrix[i][j];
+            }
+        }
+
+        for(int i = 0;i<matrix.length;i++){
+               System.arraycopy(temp[i],0,matrix[i],0,matrix.length);
+        }
+        
+    }
+}
+
+
+
+
+this   temp[j][(matrix.length-1)-i] = matrix[i][j];
+            } 
+
+do take 
+matrix 
+1 2 3
+4 5 6
+7 8 9
+
+
+and it takes from 1 and 2 and 3 ... and allocate to 
+
+ temp[j][matrx-1-i] to allocate and get value 
+7 4 1
+8 5 2
+9 6 3
+iteratte 
+0,2   
+0,2
+0,2
+then 
+0,1
+0,1
+0,1...
