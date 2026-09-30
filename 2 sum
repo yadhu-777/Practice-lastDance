@@ -1,0 +1,64 @@
+better
+
+in this we use hasmapa nd we stire value and index in which we check moreneeded value which is target - xurrValue which we more neede and x=chek if wixt in map if there then 
+search and return index 
+
+
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+      Map<Integer,Integer> mpp  = new HashMap<>();
+
+      for(int i  =0;i<nums.length;i++){
+        int moreNeeded = target-nums[i];  // the remaining number
+        if(mpp.containsKey(moreNeeded)){
+            return new int[]{mpp.get(moreNeeded),i};
+        }
+
+        mpp.put(nums[i],i);
+      }
+      return new int[]{-1,-1};
+    }
+}
+
+---------------------------------------------
+optimal
+
+in this we use 2d array to store value and index in which we store both in pair of col 2 and we sort then index also move along them then we do from 2 pointer approach 
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+
+        int elem[][] = new int[nums.length][2];
+        for(int i = 0;i<nums.length;i++){
+            elem[i][0] = nums[i];
+            elem[i][1] = i;
+        }
+
+        Arrays.sort(elem,new Comparator<int[]>() {
+            public int compare(int[] a, int[] b){
+                return Integer.compare(a[0],b[0]);
+            }
+        });
+
+        int left = 0;
+        int right = nums.length-1;
+
+        while(left<right){
+            int sum = elem[left][0] + elem[right][0];
+            if(sum == target){
+                return new int[]{elem[left][1],elem[right][1]};
+            }
+             if(sum< target){
+                left++;
+            }else{
+                right--;
+            }
+
+
+
+        }
+        return new int[]{-1,-1};
+
+
+        
+    }
+}
