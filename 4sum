@@ -1,0 +1,56 @@
+bruteforec 
+
+4 loop
+
+
+-----------------------
+better
+
+class Solution {
+    public List<List<Integer>> fourSum(int[] nums, int target) {
+       
+          Set<List<Integer>>  set2= new HashSet<>();
+
+
+         int n = nums.length;
+         for(int i = 0;i<n;i++){
+            for(int j = i+1;j<n;j++){
+                Set<Integer> set = new HashSet<>();  set every k iteration new set so we wont repeat 
+                for(int k = j+1;k<n;k++){
+                    int value = target  - (nums[i]+nums[j]+ nums[k]);
+                    if(set.contains(value)){
+                        List<Integer> lst = new ArrayList<>();
+                        lst.add(nums[i]);
+                          lst.add(nums[j]);
+                            lst.add(nums[k]);
+                              lst.add(value);
+                              Collections.sort(lst);
+                              set2.add(lst);
+                    }
+                    set.add(nums[k]);
+                }
+            }
+         }
+           List<List<Integer>>  lst2= new ArrayList<>(set2);
+           return lst2;
+
+        
+        
+    }
+}
+
+-----------------------------------------------------------------------------
+optimal 
+
+
+ while(k<l){
+                    long sum = (long) nums[i]+nums[j]+nums[k]+nums[l];
+                    if(sum <  target){
+                        k++;
+                    }else if(sum >target){
+                        l--;
+                    }else{
+                        List<Integer> lst =  Arrays.asList(nums[i],nums[j],nums[k],nums[l]);
+                        lst2.add(lst);
+                       k++;
+                       l--;
