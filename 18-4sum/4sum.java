@@ -1,36 +1,37 @@
 class Solution {
     public List<List<Integer>> fourSum(int[] nums, int target) {
 
-        int n = nums.length;
-        Set<List<Integer>> lst2 = new HashSet<>();
+        int n  =nums.length;
+        List<List<Integer>> lst2 = new ArrayList<>();
+        Arrays.sort(nums);
 
         for(int i = 0;i<n;i++){
+            if(i>0 && nums[i] == nums[i-1])continue;
             for(int j = i+1;j<n;j++){
-                Set<Long> set = new HashSet<>();
-                for(int k = j+1;k<n;k++){
-                  
-                   
-                      long needed = (long)target  -((long)nums[i]+nums[j]+nums[k]);
-                    if(set.contains(needed)){
-                        List<Integer>  lst = new ArrayList<>();
-                        lst.add(nums[i]);
-                          lst.add(nums[j]);
-                            lst.add(nums[k]);
-                              lst.add((int)needed);
-                              Collections.sort(lst);
-                              lst2.add(lst);
+                 if(j>i+1 && nums[j] == nums[j-1])continue;
+                int k = j+1;
+                int l = n-1;
 
-
-
+                while(k<l){
+                    long sum = (long) nums[i]+nums[j]+nums[k]+nums[l];
+                    if(sum <  target){
+                        k++;
+                    }else if(sum >target){
+                        l--;
+                    }else{
+                        List<Integer> lst =  Arrays.asList(nums[i],nums[j],nums[k],nums[l]);
+                        lst2.add(lst);
+                       k++;
+                       l--;
+                         while(k<l && nums[k] == nums[k-1])k++;
+                    while(k<l && nums[l] == nums[l+1])l--;
                     }
-                    set.add((long)nums[k]);
-
+                  
                 }
+
             }
         }
-
-        List<List<Integer>> lst3 = new ArrayList<>(lst2);
-        return lst3;
+        return lst2;
         
     }
 }
