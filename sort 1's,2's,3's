@@ -1,0 +1,72 @@
+
+
+bruete FOrce -\
+
+use Arrays.sort();
+
+
+--------------------------------------------------------------------------
+better
+-------
+
+in tis we count 0,1,2 and insert them in ordee
+class Solution {
+    public void sortZeroOneTwo(int[] nums) {
+     int low = 0;
+     int mid = 0;
+     int n = nums.length;
+     int high = n-1;
+     while(mid<=high){
+        if(nums[mid]==0){
+            int temp = nums[mid];
+            nums[mid] = nums[low];
+            nums[low] = temp;
+            mid++;
+            low++;
+        }else if(nums[mid] == 1){
+            mid++;
+        }else{
+            int temp = nums[mid];
+            nums[mid] = nums[high];
+            nums[high] = temp;
+            high--;
+            
+        }
+     }
+
+
+        
+    }
+}-------------------------------------------------------------------4
+
+optimal
+
+in this we use dutch flad algoritm in which 0-low-1 is for 0 and low - mid-1 is for 1 and mid+1 to high -1 is current and high to  n-1 is for 2;
+then place them accordingly
+class Solution {
+    public void sortColors(int[] nums) {
+
+        int low = 0;
+        int mid = 0;
+        int high = nums.length-1;
+        while(mid<=high){
+            if(nums[mid] == 0){
+                int temp = nums[mid] ;
+                nums[mid] = nums[low];
+                nums[low] = temp;
+                low++;
+                mid++;
+            }else if(nums[mid]== 1){
+                mid++;
+            }else{
+                int temp = nums[mid];
+                nums[mid] =nums[high];
+                nums[high] = temp;
+                high--;
+            }
+
+        }
+        
+    }
+}
+
