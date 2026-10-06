@@ -41,7 +41,7 @@ cnt2 = 0;
          if(cnt1>(n/3)){
                     lst.add(elem1);
                 }
-                                if(cnt2>n/3 && elem1 != elem2){
+                                if(cnt2>n/3 ){
                     lst.add(elem2);
                 }
         return lst;
