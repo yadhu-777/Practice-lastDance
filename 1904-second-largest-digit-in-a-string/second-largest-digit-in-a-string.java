@@ -1,28 +1,23 @@
 class Solution {
     public int secondHighest(String s) {
-     
-        int largest = Integer.MIN_VALUE;
-        int secondLargest = Integer.MIN_VALUE;
-        for (int i = 0; i < s.length(); i++) {
-          
-            if (Character.isDigit(s.charAt(i))) {
-                int val = s.charAt(i)-'0';
-                if(largest<val){
-                    secondLargest = largest;
-                    largest = val;
-                }else if(val>secondLargest && largest!=val){
-                    secondLargest =  val;
+
+        int firstLargest = -1;
+        int secondLargest = -1;
+        int n  = s.length();
+
+        for(int i = 0;i<n;i++){
+            char str = s.charAt(i);
+            if(Character.isDigit(str)){
+                int num = s.charAt(i)-'0';
+                if(num > firstLargest){
+                    secondLargest = firstLargest;
+                    firstLargest = num;
+                }else if(num> secondLargest && num!= firstLargest){
+                    secondLargest = num;
                 }
-
-
-
-              
-
             }
         }
-        if(secondLargest<0){
-            return -1;
-        }
-       return secondLargest;
+
+        return secondLargest;
     }
 }
