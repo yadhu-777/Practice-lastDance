@@ -1,42 +1,29 @@
 class Solution {
     public int[] intersection(int[] nums1, int[] nums2) {
+
+        Set<Integer> set = new HashSet<>();
+        Set<Integer> set2 = new HashSet<>();
         List<Integer> lst = new ArrayList<>();
-        Map<Integer,Integer> mpp = new TreeMap<>();
 
         for(int n : nums1){
-            if(mpp.getOrDefault(n,0)>0){
-                continue;
-            }
-            mpp.put(n,mpp.getOrDefault(n,0)+1);
-        }
-        for(int n : nums2){
-             if(mpp.getOrDefault(n,0)>0){
-               mpp.put(n,mpp.getOrDefault(n,0)+1);
-            }
-
-           
-            
+            set.add(n);
+        }  for(int n : nums2){
+            set2.add(n);
         }
 
-        for(Map.Entry <Integer,Integer> entry: mpp.entrySet()){
-            if(entry.getValue()>1){
-
-  lst.add(entry.getKey());
+        for(int n : set){
+            if(set2.contains(n)){
+                lst.add(n);
             }
-          
-               
-            
         }
-       int[] arr = new int[lst.size()];
+        int[] arr = new int[lst.size()];
 
-for (int i = 0; i < lst.size(); i++) {
-    arr[i] = lst.get(i);
-}
-return arr;
+        for(int i = 0;i<lst.size();i++){
+            arr[i] = lst.get(i);
 
-       
+        }
 
-        
-        
+
+        return arr;
     }
 }
