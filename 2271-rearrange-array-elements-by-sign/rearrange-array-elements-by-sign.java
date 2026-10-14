@@ -1,30 +1,21 @@
 class Solution {
     public int[] rearrangeArray(int[] nums) {
-        int posInd = 0;
-        int negIndx  = 0;
-        int i = 0;
-        int j = 0;
-        int[] arr = new int[nums.length];
+        int posIndx = 0;
+        int negIndx = 1;
+        int n = nums.length;
+        int arr[] = new int[n];
 
-        int k = 0;
+        for(int i = 0;i<n;i++){
+            if(nums[i]>0){
+                arr[posIndx] = nums[i];
+                posIndx+=2;
 
-        while(i<nums.length/2 || j<nums.length/2 ){
-
-            if(nums[k]>0){
-                arr[i*2] = nums[k];
-                i++;
+                
             }else{
-                arr[(j*2)+1] = nums[k];
-                j++;
+                 arr[negIndx] = nums[i];
+                negIndx+=2;
             }
-            k++;
         }
-
-       
         return arr;
-
-
-
-
     }
 }
