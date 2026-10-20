@@ -6,10 +6,17 @@ class Solution {
         int n = matrix.length;
         int m = matrix[0].length;
         for(int i = 0;i<m;i++){
-            if(matrix[0][i]==0) isRowZero = true;
+            if(matrix[0][i]==0) {
+                isRowZero = true;
+                 break;
+            }
         }
         for(int i = 0;i<n;i++){
-            if(matrix[i][0]==0) isColZero = true;
+            if(matrix[i][0]==0){
+                isColZero = true;
+                 break;
+
+            } 
         }
 
         for(int i = 1;i<n;i++){
