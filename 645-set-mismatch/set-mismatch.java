@@ -1,23 +1,28 @@
 class Solution {
     public int[] findErrorNums(int[] nums) {
-        Map<Integer,Integer> mpp = new TreeMap<>();
-int arr[] = new int[2]; 
-int n = nums.length;
-for(int n2 : nums){
-    mpp.put(n2,mpp.getOrDefault(n2,0)+1);
-}
-for(Map.Entry<Integer,Integer> entry: mpp.entrySet() ){
-    if(entry.getValue()>1){
-        arr[0] = entry.getKey();
-        break;
-    }
-}
+        int n = nums.length;
+        long s = (long) n*(n+1)/2;
+        long sn =(long) n* (n+1)* (2*n+1)/6;
+        long s2 = 0;
+         long sn2 = 0;
 
-for(int i = 1;i<=n;i++){
-    if(!mpp.containsKey(i)){
-        arr[1] =i;
-    }
-}
-return arr;
+        for(int i = 0;i<n;i++){
+             s2 += (long)nums[i];
+        }
+         for(int i = 0;i<n;i++){
+             sn2 += (long)nums[i] * nums[i];
+        }
+
+        long val1 = s2 - s;
+        long val2 = sn2 - sn;
+
+
+        val2 = val2/val1;
+
+        long x = (val1 + val2)/2;
+        long y = val2 - x;
+
+        return new int[]{(int)x,(int)y};
+
     }
 }
