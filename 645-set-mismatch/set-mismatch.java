@@ -1,28 +1,41 @@
 class Solution {
     public int[] findErrorNums(int[] nums) {
+        
         int n = nums.length;
-        long s = (long) n*(n+1)/2;
-        long sn =(long) n* (n+1)* (2*n+1)/6;
-        long s2 = 0;
-         long sn2 = 0;
+
+        int x = 0;
 
         for(int i = 0;i<n;i++){
-             s2 += (long)nums[i];
-        }
-         for(int i = 0;i<n;i++){
-             sn2 += (long)nums[i] * nums[i];
+            x = x^nums[i];
+            x = x^(i+1);
         }
 
-        long val1 = s2 - s;
-        long val2 = sn2 - sn;
 
+        int xor = ( x) &( -x);
 
-        val2 = val2/val1;
+        x = 0;
+        int y = 0;
+        for(int i  = 0;i<n;i++){
+            if((xor&nums[i])!=0){
+                x = x^nums[i];
+            }else{
+                y = y^nums[i];
+            }
+        }
+          for(int i  = 1;i<=n;i++){
+            if((xor&i)!=0){
+                x = x^i;
+            }else{
+                y = y^i;
+            }
+        }
 
-        long x = (val1 + val2)/2;
-        long y = val2 - x;
+        for(int i = 0;i<n;i++){
+            if(nums[i]==x){
+                return new int[]{x,y};
+            }
+        }
 
-        return new int[]{(int)x,(int)y};
-
+        return new int[]{y,x};
     }
 }
