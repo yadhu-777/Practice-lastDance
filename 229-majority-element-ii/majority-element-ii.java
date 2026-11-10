@@ -1,50 +1,54 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-        List<Integer> lst = new ArrayList<>();
-int cnt1 = 0;
-int cnt2 = 0;
-int elem1 = Integer.MIN_VALUE;
-int elem2 =Integer.MIN_VALUE;
-int n = nums.length;
+        int count1  = 0;
+        int count2 = 0;
+        int elem1 = 0;
+        int elem2 = 0;
+        int j = 0;
+        int n = nums.length;
+        List<Integer> lst  = new ArrayList<>();
 
-        for(int i = 0;i<n;i++){
-            if(cnt1 == 0 && nums[i] != elem2){
-                elem1  = nums[i];
-                cnt1=1;
-            }else if(cnt2 == 0 && nums[i] != elem1){
-                elem2 = nums[i];
-                cnt2=1;
-            }else if(elem1 == nums[i]){
-              cnt1++;
-
-            }else if(elem2 == nums[i]){
-            cnt2++;
+        while(j<n){
+            if(count1 ==0 && nums[j]!= elem2){
+                elem1 = nums[j];
+                count1 = 1;
+            }else if(count2 == 0 && nums[j]!= elem1){
+                elem2 = nums[j];
+                count2 = 1;
+            }else if (elem1 == nums[j]){
+                count1++;
+            }else if(elem2 == nums[j]){
+                count2++;
             }else{
-            cnt1--;
-            cnt2--;
+                count1--;
+                count2--;
             }
-        }
-cnt1 = 0;
-cnt2 = 0;
-        for(int i = 0;i<n;i++){
-            if(elem1 == nums[i]){
-                cnt1++;
-            }
-
-        }
-        for(int i = 0;i<n;i++){
-            if(elem2 == nums[i]){
-                cnt2++;
-            }
-
+            j++;
         }
 
-        if(cnt1 > n/3){
-            lst.add(elem1);
+        if(count1>0){
+            count1 = 0;
+            for(int i = 0;i<n;i++){
+                if(nums[i]== elem1){
+                    count1++;
+                }
+            }
+            if(count1>(n/3)){
+                lst.add(elem1);
+
+            }
+        } if(count2>0){
+              count2 = 0;
+            for(int i = 0;i<n;i++){
+                if(nums[i]== elem2){
+                    count2++;
+                }
+            }
+            if(count2>(n/3)){
+                lst.add(elem2);
+
+            }
         }
-         if(cnt2 > n/3 && elem1 != elem2){
-            lst.add(elem2);
-        }
-        return lst;
+return lst;
     }
 }
