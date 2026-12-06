@@ -10,6 +10,9 @@ class Solution {
         while(start<=end){
 
             int mid = (start+end)/2;
+            if(nums[start]<=nums[end]){
+                val = Math.min(val,nums[start]);
+            }
 
             if(nums[start]<=nums[mid]){
                 val = Math.min(val,nums[start]);
