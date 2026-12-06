@@ -12,6 +12,7 @@ class Solution {
             int mid = (start+end)/2;
             if(nums[start]<=nums[end]){
                 val = Math.min(val,nums[start]);
+                break;
             }
 
             if(nums[start]<=nums[mid]){
