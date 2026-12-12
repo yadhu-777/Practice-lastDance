@@ -3,14 +3,15 @@ class Solution {
         int prev = 0;
         for(int i : arr){
             int missing = i-prev-1;
-           
+             
+
 
             if(k<=missing){
                 return k+prev;
             }
-             prev = i;
+                  prev = i;
             k-=missing;
-
+         
         }
         return prev+k;
     }
