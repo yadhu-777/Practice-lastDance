@@ -3,27 +3,17 @@ class Solution {
         int n = matrix.length;
         int m = matrix[0].length;
 
+        int row = 0;
+        int col = m-1;
 
-        for(int i = 0;i<n;i++){
+        while(row<n && col>=0){
 
-            if(matrix[i][0]<=target && matrix[i][m-1]>=target){
-                int start = 0;
-                int end = m-1;
-
-                while(start<=end){
-
-                    int mid = (start+end)/2;
-
-                    if(matrix[i][mid] == target){
-                        return true;
-                    }else if (matrix[i][mid] >target ){
-                        end = mid-1;
-                }else{
-                    start = mid+1;
-                }
-                }
-
-
+            if(matrix[row][col]== target){
+                return true;
+            }else if(matrix[row][col] >target){
+                col--;
+            }else{
+                row++;
             }
         }
         return false;
